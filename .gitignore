@@ -1,0 +1,40 @@
+# ===== 编辑器 / IDE 本地配置 =====
+# 只属于你本机，换台机器就该重新生成，不该进仓库
+.idea/
+.iml
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# ===== 操作系统杂项 =====
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# ===== 调试 / 预览产物 =====
+# 本地截图核对用的临时图，跑完就删，别提交
+preview.png
+preview-*.png
+screenshot*.png
+*.tmp
+*.temp
+tmp/
+.tmp/
+
+# ===== 日志 =====
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# ===== 依赖 / 构建缓存（现在还没用上，先挡着）=====
+node_modules/
+.cache/
+
+# ===== 说明 =====
+# content/ 下的数据文件是手写的，直接提交。
+# assets/song.mp3 是页面要加载的音频，必须提交。

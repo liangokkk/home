@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>liango 的小站 · 博客与动态</title>
+<meta name="description" content="liango 的个人主页：Java + 前端程序员的 vibe coding 记录与日常动态。" />
+<link rel="preconnect" href="https://miaoda.feishu.cn" />
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" />
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FB7299'/%3E%3Ctext x='32' y='45' font-size='34' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+<!-- 樱花 -->
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<!-- ===================== 顶栏 ===================== -->
+<header class="topbar">
+  <a class="logo" href="#top" aria-label="返回首页">
+    <span class="logo-mark" id="logoMark">L</span>
+    <span class="logo-text"><span id="logoText">liango</span><em>.</em><span id="logoAccent">dev</span></span>
+  </a>
+  <nav class="mainnav">
+    <a href="#top" class="active" data-nav="dynamic"><span>首页</span></a>
+    <a href="#feed" data-nav="dynamic"><span>动态</span></a>
+    <a href="#feed" data-nav="blog"><span>博客</span></a>
+    <a href="#side-about"><span>关于我</span></a>
+  </nav>
+  <div class="topbar-right">
+    <label class="search" for="q">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="搜博客 / 动态" autocomplete="off" />
+    </label>
+    <button class="icon-btn" id="themeBtn" title="切换夜间模式" aria-label="切换夜间模式">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap" id="top">
+
+  <!-- ===================== 头图 ===================== -->
+  <section class="hero reveal">
+    <div class="hero-media">
+      <img id="heroImg" alt="站点横幅" />
+      <div class="danmaku" id="danmaku" aria-hidden="true"></div>
+    </div>
+    <div class="hero-bar">
+      <div class="hero-avatar">
+        <img id="heroAvatar" alt="头像" />
+      </div>
+      <div class="hero-info">
+        <div class="hero-name">
+          <h1 id="heroName"></h1>
+          <span class="lv" id="heroBadge"></span>
+        </div>
+        <p class="hero-sign" id="heroSign"></p>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="followBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span>关注</span>
+        </button>
+        <button class="btn btn-ghost" id="msgBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L4 20.5l1.4-4.3A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          <span>私信</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 主栅格 ===================== -->
+  <div class="layout">
+
+    <section class="feed" id="feed">
+      <div class="section-head">
+        <div class="tabs" id="tabs"></div>
+        <div class="head-note"><i class="dot"></i><span id="lastUpdate"></span></div>
+      </div>
+
+      <div id="postList"></div>
+
+      <div class="empty" id="empty">
+        <span>🏮</span>
+        没有找到相关记录，换个关键词试试
+      </div>
+
+      <div class="load-more" id="loadMoreWrap">
+        <button id="loadMore">
+          <span>加载更早的记录</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="feed-end" id="feedEnd"></div>
+    </section>
+
+    <aside class="side">
+      <div class="side-inner">
+
+        <div class="panel about-card" id="side-about">
+          <h3 class="panel-title">关于我</h3>
+          <p class="about-bio" id="aboutBio"></p>
+          <div class="tag-cloud about-tags" id="techTags"></div>
+          <div class="about-nums" id="aboutNums"></div>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">公告</h3>
+          <p class="notice" id="noticeText"></p>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">写代码时在听</h3>
+          <div class="now">
+            <button class="cover" id="playBtn" aria-label="播放 / 暂停">
+              <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg>
+            </button>
+            <div class="now-meta">
+              <b id="npTitle">—</b>
+              <span id="playState"><i><b></b><b></b><b></b></i>点击播放</span>
+            </div>
+          </div>
+          <div class="progress"><i id="playBar"></i></div>
+          <div class="time-row">
+            <span id="playTime">00:00</span>
+            <button class="np-list" id="plOpen" type="button">我的歌单</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">朋友们</h3>
+          <div class="links" id="friendLinks"></div>
+        </div>
+
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ===================== 歌单抽屉（从右往左弹出） ===================== -->
+<div class="drawer-mask" id="plMask"></div>
+<aside class="drawer" id="plDrawer" aria-hidden="true" aria-label="我的歌单">
+  <div class="drawer-head">
+    <div class="drawer-heading">
+      <h3 class="drawer-title">我的歌单</h3>
+      <p class="drawer-stat" id="plStat"></p>
+    </div>
+    <button class="drawer-close" id="plClose" aria-label="关闭歌单">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <div class="playlist" id="playlist"></div>
+    <button class="pl-more" id="plMore" hidden><span>展开更多</span></button>
+  </div>
+  <p class="drawer-tip">点一首就换到「写代码时在听」</p>
+</aside>
+
+<!-- ===================== 页脚 ===================== -->
+<footer class="footer">
+  <div class="f-links" id="footLinks"></div>
+  <div id="copyright"></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<audio id="trackAudio" src="./assets/song.mp3" preload="none" loop></audio>
+
+<!-- 内容数据（改内容只动 content/ 下的文件，改完刷新即可） -->
+<script src="./content/site.js"></script>
+<script src="./content/danmaku.js"></script>
+<script src="./content/tech.js"></script>
+<script src="./content/blogs.js"></script>
+<script src="./content/dynamics.js"></script>
+<script src="./content/playlist.js"></script>
+<script src="./content/friends.js"></script>
+<script src="./content/footer.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
